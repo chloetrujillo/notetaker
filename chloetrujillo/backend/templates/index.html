@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class Notes Studio</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Class Notes Studio</h1>
+      <p>Upload lecture audio, generate turn summaries, and build draft blocks from your notes.</p>
+    </header>
+
+    <main class="container">
+      <nav class="tabs">
+        <button class="tab active" data-tab="ingest">Ingest</button>
+        <button class="tab" data-tab="notebook">Notebook</button>
+        <button class="tab" data-tab="drafts">Draft Board</button>
+      </nav>
+
+      <section id="ingest" class="panel active">
+        <h2>Upload Class Audio</h2>
+        <form id="upload-form" class="card">
+          <label>Title <input name="title" required placeholder="Lecture 5 - Behavioral Econ" /></label>
+          <label>Course <input name="course" placeholder="ECON 201" /></label>
+          <label>Optional Notes <textarea name="user_notes" rows="4" placeholder="What this lecture is about..."></textarea></label>
+          <label>Audio File <input name="file" type="file" accept=".mp3,.m4a,.wav,.mp4" required /></label>
+          <button type="submit">Upload & Process</button>
+        </form>
+        <p id="upload-status" class="status"></p>
+      </section>
+
+      <section id="notebook" class="panel">
+        <div class="panel-head">
+          <h2>Notebook</h2>
+          <button id="refresh-recordings">Refresh</button>
+        </div>
+        <div class="split">
+          <div class="card">
+            <h3>Recordings</h3>
+            <ul id="recording-list"></ul>
+          </div>
+          <div class="card">
+            <h3 id="turns-title">Turn Notes</h3>
+            <div id="turns-view"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="drafts" class="panel">
+        <h2>Draft Board</h2>
+        <form id="draft-form" class="card">
+          <label>Draft Title <input name="title" required placeholder="Essay Plan - Labor Markets" /></label>
+          <label>Thesis / Topic <textarea name="thesis" rows="3" required placeholder="Type your thesis idea..."></textarea></label>
+          <label>Use Recordings (comma-separated IDs) <input name="recording_ids" required placeholder="3,4,6" /></label>
+          <button type="submit">Generate Draft Blocks</button>
+        </form>
+        <p id="draft-status" class="status"></p>
+        <div id="draft-view" class="card"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
